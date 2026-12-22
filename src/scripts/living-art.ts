@@ -23,12 +23,23 @@ function compile(gl: WebGLRenderingContext, fragment: string) {
   return program;
 }
 
+/** Resizing or rotating mid-load makes the browser swap to another image size, which cancels the decode: try again. */
+async function decoded(img: HTMLImageElement, tries = 5): Promise<void> {
+  try {
+    await img.decode();
+  } catch (e) {
+    if (tries <= 1) throw e;
+    await new Promise((r) => setTimeout(r, 300));
+    return decoded(img, tries - 1);
+  }
+}
+
 /** Draws the artwork through a shader. Without WebGL, or with reduced motion, the plain image stays. */
 class LivingArt extends HTMLElement {
   connectedCallback() {
     if (calm) return;
     const img = this.querySelector("img");
-    if (img) img.decode().then(() => this.start(img)).catch((e) => console.warn("Showing the still artwork instead:", e));
+    if (img) decoded(img).then(() => this.start(img)).catch((e) => console.warn("Showing the still artwork instead:", e));
   }
 
   private start(img: HTMLImageElement) {
