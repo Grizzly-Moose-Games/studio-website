@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@import "@fontsource-variable/anybody/wdth.css";
+@import "@fontsource-variable/instrument-sans/wdth.css";
+
+/* Snow, night and the studio's spruce green. Each game swaps in its own ground, ink and accent. */
+@theme {
+  --font-display: "Anybody Variable", "Arial Black", Impact, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+
+  --color-snow: #edf2f0;
+  --color-spruce: #2e5a3c;
+  --color-fern: #8fbf86;
+  --color-night: #0a1311;
+
+  --ease-cut: cubic-bezier(0.7, 0, 0.15, 1);
+  --radius-*: initial;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}
+
+/* Registered so the whole page can fade from one game's palette to the next */
+@property --ground { syntax: "<color>"; inherits: true; initial-value: #edf2f0; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #0a1311; }
+@property --quiet { syntax: "<color>"; inherits: true; initial-value: #47605a; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #2e5a3c; }
+@property --on-accent { syntax: "<color>"; inherits: true; initial-value: #edf2f0; }
+@property --cut { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
+
+@layer base {
+  :root,
+  [data-world="snow"] { --ground: #edf2f0; --ink: #0a1311; --quiet: #47605a; --accent: #2e5a3c; --on-accent: #edf2f0; }
+  [data-world="night"] { --ground: #0a1311; --ink: #edf2f0; --quiet: #a3bab3; --accent: #8fbf86; --on-accent: #0a1311; }
+  [data-world="spruce"] { --ground: #2e5a3c; --ink: #edf2f0; --quiet: #cfe0cd; --accent: #0a1311; --on-accent: #edf2f0; }
+  [data-world="biorogue"] { --ground: #170d10; --ink: #f6ebe6; --quiet: #c5aaa6; --accent: #8be81c; --on-accent: #12200a; }
+  [data-world="jellinook"] { --ground: #bdeed4; --ink: #0d3527; --quiet: #2b5d4a; --accent: #c81f45; --on-accent: #ffffff; }
+  [data-world="everforest"] { --ground: #1f1d4d; --ink: #f3f5e4; --quiet: #b9bae0; --accent: #cdf03a; --on-accent: #1a1a3c; }
+
+  html { background: var(--ground); scroll-padding-top: 5rem; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 850;
+    font-stretch: 96%;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+}
+
+@utility h-section {
+  font-size: clamp(2.5rem, 6.2vw, 5.5rem);
+}
+
+@layer components {
+  /* ---------- Buttons: the fill crosses from the left edge like the cut in the logo ---------- */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.4rem;
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 1.0625rem;
+    line-height: 1.1;
+    text-align: center;
+    color: var(--on-accent);
+    background: linear-gradient(90deg, var(--ink) 50%, var(--accent) 50%) 100% 0 / 201% 100%;
+    transition: background-position 380ms var(--ease-cut), color 200ms 60ms;
+  }
+  .btn:hover { background-position: 0 0; color: var(--ground); }
+  .btn:active { translate: 0 1px; }
+  .btn-line {
+    color: var(--ink);
+    background-image: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .link {
+    font-weight: 600;
+    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 320ms var(--ease-cut);
+  }
+  .link:hover { background-size: 0 2px; background-position: 100% 100%; }
+
+  .icon-link {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 2px currentColor;
+    background: linear-gradient(90deg, var(--ink) 50%, transparent 50%) 100% 0 / 201% 100%;
+    transition: background-position 320ms var(--ease-cut), color 160ms 40ms;
+  }
+  .icon-link:hover { background-position: 0 0; color: var(--ground); box-shadow: inset 0 0 0 2px var(--ink); }
+
+  /* ---------- Living art: a photo-real fallback image with a shader canvas on top ---------- */
+  living-art { display: block; position: relative; overflow: clip; }
+  living-art > img, living-art > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  living-art > img { object-fit: cover; object-position: var(--focus, 50% 50%); }
+  living-art > canvas { opacity: 0; transition: opacity 600ms; }
+  living-art.is-live { cursor: crosshair; }
+  living-art.is-live > canvas { opacity: 1; }
+
+  /* ---------- The crew strip: colour on one side of a line that crosses with the scroll ---------- */
+  .cut { position: relative; isolation: isolate; overflow: clip; background: #b9cbc5; }
+  .cut-mono { filter: grayscale(1) contrast(1.12) brightness(1.06); mix-blend-mode: multiply; }
+  .cut-colour { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
+  .cut::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: var(--cut);
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--color-snow);
+    opacity: 0;
+  }
+  .cut.is-cutting::after { opacity: 1; }
+
+  /* ---------- Game slices ---------- */
+  .slices { display: grid; gap: 1rem; }
+  .slice { background: var(--ground); color: var(--ink); overflow: clip; display: flex; flex-direction: column; }
+  .slice-art { position: relative; overflow: clip; aspect-ratio: 16 / 9; }
+  .slice-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+  .slice h3 { white-space: nowrap; }
+  @media (min-width: 60rem) {
+    /* --open is the width an open slice ends up at: 4.2 of 6.2 parts of the row */
+    .slices { --open: calc(100cqi * 4.2 / 6.2); display: flex; gap: 0; height: clamp(38rem, 47vw, 52rem); }
+    .slice { flex: 1 1 0; min-width: 0; transition: flex-grow 620ms var(--ease-cut); }
+    .slice.is-open { flex-grow: 4.2; }
+    .slice-art { flex: 1; aspect-ratio: auto; }
+    .slice-art img { left: 50%; right: auto; width: calc(var(--open) + 2px); max-width: none; translate: -50% 0; filter: grayscale(1) brightness(0.8); transition: filter 500ms; }
+    .slice.is-open .slice-art img { filter: none; }
+    .slice h3 { font-stretch: 54%; transition: font-stretch 620ms var(--ease-cut); }
+    .slice.is-open h3 { font-stretch: 118%; }
+    .slice-more { width: calc(var(--open) - 3.5rem); opacity: 0; transition: opacity 160ms; }
+    .slice.is-open .slice-more { opacity: 1; transition: opacity 320ms 320ms; }
+  }
+
+  /* ---------- Toys ---------- */
+  .toy { position: relative; display: block; width: 100%; height: clamp(15rem, 27vw, 22rem); overflow: clip; touch-action: pan-y; cursor: pointer; }
+  .toy canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .toy:focus-visible { outline-offset: -6px; outline-color: var(--color-snow); box-shadow: inset 0 0 0 9px var(--color-night); }
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Only for links clicked within a page, so a link from another page lands straight on its target */
+  html:focus-within { scroll-behavior: smooth; }
+
+  .is-shifting { transition: --ground 700ms ease, --ink 500ms ease, --quiet 500ms ease, --accent 700ms ease, --on-accent 500ms ease; }
+
+  .js [data-cut-in] { clip-path: inset(-20% 100% -20% 0); }
+  .js [data-cut-in].is-in { clip-path: inset(-20% -5% -20% 0); transition: clip-path 900ms var(--ease-cut); }
+
+  /* Pages change with the same left-to-right cut */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: page-cut 620ms cubic-bezier(0.7, 0, 0.15, 1); }
+}
+
+@keyframes page-cut {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}

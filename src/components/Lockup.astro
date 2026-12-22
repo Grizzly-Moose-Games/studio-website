@@ -1,0 +1,8 @@
+---
+import lockup from "../assets/gm-lockup.svg?url";
+interface Props {
+  class?: string;
+}
+---
+
+<span class:list={["block aspect-[796/444] bg-current", Astro.props.class]} style={`mask: url("${lockup}") center / contain no-repeat`}></span>

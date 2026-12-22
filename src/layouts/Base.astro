@@ -1,0 +1,51 @@
+---
+import "../styles/global.css";
+import { getImage } from "astro:assets";
+import anybody from "@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url";
+import instrument from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wdth-normal.woff2?url";
+import keyart from "../assets/biorogue-keyart.jpg";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { url } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  page: "home" | "games" | "about";
+  world?: string;
+  overArt?: boolean;
+}
+const { title, description, page, world = "snow", overArt } = Astro.props;
+const share = await getImage({ src: keyart, width: 1200, format: "jpg", quality: 80 });
+---
+
+<!doctype html>
+<html lang="en" data-world={world}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={url("favicon.png")} />
+    <link rel="preload" href={anybody} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={instrument} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(share.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <Header page={page} overArt={overArt} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/cut-in";
+    </script>
+  </body>
+</html>
