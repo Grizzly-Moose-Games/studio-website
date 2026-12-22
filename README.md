@@ -37,6 +37,13 @@ Everything interactive falls back to still images when WebGL is missing or the v
 
 ## Publishing
 
-GitHub Pages can't build this from the branch directly the way it served the old plain HTML site. Before this
-goes live, Pages needs to switch to a GitHub Actions workflow that runs `npm run build` and deploys `dist/`.
+`.github/workflows/site.yml` type-checks and builds every push. Pushes to `website-redesign`, the live branch, are
+also published to GitHub Pages.
+
+To launch this redesign, open a pull request from `astro-redesign` into `website-redesign` (GitHub suggests `main`, so
+change the base branch) and merge it. The site updates a minute or two later.
+
+To go back to the old HTML site, revert that merge, then set Settings > Pages > Source to "Deploy from a branch" with
+`website-redesign` and `/ (root)`. The old site has no build of its own, so edits to it only publish in that mode.
+
 On a custom domain, also update `site` and remove `base` in `astro.config.mjs`.
