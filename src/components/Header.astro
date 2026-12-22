@@ -1,0 +1,63 @@
+---
+import { STEAM_BIOROGUE, url } from "../data/site";
+import Lockup from "./Lockup.astro";
+interface Props {
+  page: "home" | "games" | "about";
+  /** Set when the page opens on dark art, so the header starts light. */
+  overArt?: boolean;
+}
+const { page, overArt = false } = Astro.props;
+const links = [
+  { label: "Our Games", href: url("games.html"), id: "games" },
+  { label: "Services", href: page === "home" ? "#services" : url("#services"), id: "services" },
+  { label: "About", href: url("about.html"), id: "about" },
+];
+---
+
+<a href="#main" class="btn fixed top-2 left-2 z-50 -translate-y-24 focus:translate-y-0">Skip to content</a>
+<header class="site-header fixed inset-x-0 top-0 z-40" data-over-art={overArt ? "" : undefined}>
+  <div class="wrap flex items-center justify-between gap-4 py-3">
+    <a href={url()} aria-label="Grizzly Moose Games, home" aria-current={page === "home" ? "page" : undefined}>
+      <Lockup class="h-11 md:h-14" />
+    </a>
+    <nav aria-label="Main" class="flex items-center gap-4 text-[0.95rem] font-semibold sm:gap-7 sm:text-base">
+      {links.map((l) => <a class="nav-link py-2" href={l.href} aria-current={l.id === page ? "page" : undefined}>{l.label}</a>)}
+      <a class="btn nav-cta hidden min-h-11 py-1 text-base lg:inline-flex" href={STEAM_BIOROGUE} target="_blank" rel="noopener">Wishlist BioRogue</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    color: var(--ink);
+    background: var(--ground);
+    transition: translate 320ms var(--ease-cut);
+    view-transition-name: site-header;
+  }
+  .site-header.is-top { background: transparent; }
+  .site-header.is-top[data-over-art] { --ink: var(--color-snow); }
+  .site-header.is-away:not(:focus-within) { translate: 0 -100%; }
+  /* The home hero has its own wishlist button, so this one waits until that has scrolled away */
+  .is-top[data-over-art] .nav-cta { visibility: hidden; }
+  .nav-link {
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 4px) / 0 3px no-repeat;
+    transition: background-size 280ms var(--ease-cut);
+  }
+  .nav-link:hover,
+  .nav-link[aria-current] { background-size: 100% 3px; }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header")!;
+  let last = window.scrollY;
+  const update = () => {
+    const y = window.scrollY;
+    header.classList.toggle("is-top", y < 24);
+    if (Math.abs(y - last) > 6 || y < 24) {
+      header.classList.toggle("is-away", y > last && y > 240);
+      last = y;
+    }
+  };
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+</script>

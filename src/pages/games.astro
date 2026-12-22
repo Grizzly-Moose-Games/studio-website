@@ -1,0 +1,120 @@
+---
+import LivingArt from "../components/LivingArt.astro";
+import { games, services, url } from "../data/site";
+import Base from "../layouts/Base.astro";
+
+// Width-axis settings that make each title 5.65em wide, so all three span the page exactly
+const stretch = { biorogue: 109, jellinook: 103.5, everforest: 88 };
+---
+
+<Base
+  title="Our Games | Grizzly Moose Games"
+  description="BioRogue, Jelli Nook and EverForest, plus the development services Grizzly Moose Games offers."
+  page="games"
+>
+  <section class="wrap pt-36 pb-16 lg:pt-48 lg:pb-24" data-room="snow">
+    <h1 class="text-[clamp(3.5rem,11vw,10rem)]">Our work</h1>
+    <p class="mt-8 max-w-[44ch] text-xl leading-snug lg:text-2xl">Take a peek at what we’ve been up to. These are the projects we’ve poured our hearts into, from BioRogue, our debut independent game, to our collaborations with other studios.</p>
+  </section>
+
+  {
+    games.map((g) => (
+      <article id={g.world} class="world scroll-mt-0 pb-24 lg:pb-40" data-room={g.world}>
+        <LivingArt
+          world={g.world}
+          art={g.art}
+          alt={g.alt}
+          focus={g.focus}
+          class={g.world === "biorogue" ? "h-[62svh] lg:h-[88svh]" : g.world === "jellinook" ? "h-[17rem] sm:h-auto sm:aspect-[1400/453]" : "h-[19rem] sm:h-auto sm:aspect-[1400/640]"}
+        />
+        <div class="wrap">
+          <div class="@container pointer-events-none relative">
+            <h2 class="world-title" style={`--stretch: ${stretch[g.world]}%`}>
+              {g.world === "biorogue" ? <Fragment><span class="bio">Bio</span><span class="rogue">Rogue</span></Fragment> : g.title}
+            </h2>
+          </div>
+          <div class="mt-8 grid gap-x-10 gap-y-8 lg:mt-12 lg:grid-cols-[1fr_2fr]">
+            <p class="text-xl font-semibold lg:text-2xl">{g.status}</p>
+            <div>
+              <p class="max-w-[62ch] text-lg leading-relaxed lg:text-xl">{g.long}</p>
+              {g.links.length > 0 && (
+                <div class="mt-8 flex flex-wrap gap-3">
+                  {g.links.map((l, i) => (
+                    <a class:list={["btn", { "btn-line": i > 0 }]} href={l.href} target="_blank" rel="noopener" aria-label={`${g.title}: ${l.label}`}>
+                      {l.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </article>
+    ))
+  }
+
+  <section id="services" class="wrap py-20 lg:py-28" data-room="snow">
+    <div class="mb-12 grid items-end gap-6 lg:grid-cols-[1fr_minmax(0,30rem)]">
+      <h2 class="h-section" data-cut-in>Services we offer</h2>
+      <p class="text-xl leading-snug">Need an extra set of hands? We help other studios build, score, plan and test their games.</p>
+    </div>
+    <ul class="border-t-2 border-ink">
+      {
+        services.map((s) => (
+          <li class="grid gap-x-10 gap-y-3 border-b-2 border-ink py-7 lg:grid-cols-[1fr_1.1fr_auto] lg:items-baseline">
+            <h3 class="text-3xl">{s.title}</h3>
+            <p class="max-w-[52ch] text-lg leading-snug">{s.text}</p>
+            <div class="lg:w-60 lg:text-right">
+              {s.link && (
+                <a class="link" href={s.link.href} {...(s.link.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
+                  {s.link.label}
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="btn mt-10" href={url("#services")}>Play with our services</a>
+  </section>
+</Base>
+
+<style>
+  .world-title {
+    font-size: calc(100cqi / 5.72);
+    line-height: 0.8;
+    margin-top: -0.4em;
+    white-space: nowrap;
+    font-stretch: var(--stretch);
+  }
+  /* The two halves of the BioRogue logo: toxic green, then orange burning to red */
+  .bio, .rogue { color: transparent; background-clip: text; }
+  .bio { background-image: linear-gradient(180deg, #86e80f 42%, #0b8a4b 82%); }
+  .rogue { background-image: linear-gradient(118deg, #ff7f27 12%, #fb5a1b 42%, #f51c00 82%); }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .world-title {
+        animation: widen linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 42%;
+      }
+    }
+  }
+  @keyframes widen {
+    from { font-stretch: 50%; }
+    to { font-stretch: var(--stretch); }
+  }
+</style>
+
+<script>
+  // The page takes on the palette of whichever game is in the middle of the screen
+  const page = document.documentElement;
+  const rooms = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting) page.dataset.world = (e.target as HTMLElement).dataset.room;
+    },
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+  document.querySelectorAll("[data-room]").forEach((el) => rooms.observe(el));
+  requestAnimationFrame(() => page.classList.add("is-shifting"));
+</script>

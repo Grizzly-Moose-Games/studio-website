@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets";
+import { games, url } from "../data/site";
+---
+
+<div class="@container">
+<div class="slices" data-slices>
+  {
+    games.map((g, i) => (
+      <article class:list={["slice", { "is-open": i === 1 }]} data-world={g.world}>
+        <div class="slice-art" style={`--focus: ${g.focus[0]}% ${g.focus[1]}%`}>
+          <Image src={g.art} alt={g.alt} widths={[700, 1000, 1400, 2000]} sizes="(min-width: 60rem) 68vw, 100vw" quality={80} />
+        </div>
+        <div class="px-6 pt-6 pb-7 lg:h-[17.5rem] lg:px-7">
+          <h3 class="text-[clamp(2.2rem,3.4vw,3.1rem)]">{g.title}</h3>
+          <div class="slice-more mt-4">
+            <p class="max-w-[52ch] leading-normal">{g.short}</p>
+            <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {g.links[0] && (
+                <a class="btn min-h-12" href={g.links[0].href} target="_blank" rel="noopener" aria-label={`${g.title}: ${g.links[0].label}`}>
+                  {g.links[0].label}
+                </a>
+              )}
+              <a class="link" href={url(`games.html#${g.world}`)}>More about {g.title}</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    ))
+  }
+</div>
+</div>
+
+<script>
+  // Side by side, one slice is open at a time: whichever was last hovered, tapped or focused
+  for (const group of document.querySelectorAll("[data-slices]")) {
+    const slices = [...group.querySelectorAll<HTMLElement>(".slice")];
+    for (const slice of slices)
+      for (const type of ["pointerenter", "focusin"])
+        slice.addEventListener(type, () => slices.forEach((s) => s.classList.toggle("is-open", s === slice)));
+  }
+</script>

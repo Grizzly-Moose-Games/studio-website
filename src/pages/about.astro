@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import Socials from "../components/Socials.astro";
+import { EMAIL, team, values } from "../data/site";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="About | Grizzly Moose Games" description="Meet the team behind Grizzly Moose Games and BioRogue." page="about">
+  <section class="relative min-h-svh overflow-clip pb-[42svh]">
+    <canvas data-ridge class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+    <div class="wrap relative pt-32 lg:pt-40">
+      <h1 class="max-w-[17ch] text-[clamp(2.6rem,6.4vw,6.25rem)]">Bringing joy and comfort through imaginative games</h1>
+      <p data-ridge-text class="mt-7 max-w-[66ch] text-lg leading-snug lg:text-xl">
+        We make imaginative games that transport players to new worlds and leave them a little happier than before. Every project is built fun-first, with the player experience at the heart of every decision. We’re a team of engineers, artists and gamers who love how a good game can brighten a hard day or bring people closer together. That’s the feeling we’re after in everything we make.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-ground py-20 text-ink lg:py-32" data-world="night">
+    <div class="wrap">
+      <h2 class="h-section" data-cut-in>Our values</h2>
+      <div class="mt-14 grid gap-x-12 gap-y-12 lg:mt-20 lg:grid-cols-3">
+        {
+          values.map((v) => (
+            <div>
+              <h3 class="text-[clamp(1.7rem,2.5vw,2.3rem)]">{v.title}</h3>
+              <p class="mt-4 max-w-[44ch] text-lg text-quiet">{v.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-24 lg:py-36">
+    <h2 class="h-section" data-cut-in>Meet our team</h2>
+    <div class="mt-12 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-y-20">
+      {
+        team.map((m) => (
+          <article class="member flex flex-col">
+            <div class="portrait" data-cut-in>
+              <Image src={m.photo} alt={m.name} widths={[300, 450, 600].filter((w) => w <= m.photo.width)} sizes="(min-width: 64rem) 27rem, (min-width: 40rem) 45vw, 92vw" quality={85} style={`object-position: ${m.focus}`} />
+            </div>
+            {/* Words are kept whole so a hyphenated name never splits */}
+            <h3 class="mt-6 text-[clamp(1.6rem,2.1vw,1.95rem)]" set:html={m.name.split(" ").map((w) => `<span class="inline-block">${w}</span>`).join(" ")} />
+            <p class="mt-2 font-semibold text-quiet">{m.role}</p>
+            <p class="mt-4 mb-6">{m.bio}</p>
+            <div class="mt-auto"><Socials links={m.links} owner={m.name} /></div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="bg-ground text-ink" data-world="night">
+    <div class="wrap grid items-end gap-10 py-20 lg:grid-cols-[1fr_1.2fr] lg:py-28">
+      <h2 class="h-section" data-cut-in>Want to join our team?</h2>
+      <div class="max-w-[60ch] text-lg">
+        <p>We’re thrilled that you’re interested in joining Grizzly Moose Games! We pride ourselves on offering a fantastic work environment and culture, exciting projects, and the chance to help shape our studio from the start.</p>
+        <p class="mt-4">While we don’t have any open positions right now, we’d love to hear from you! If you’re passionate about becoming part of our team, please send your resume to us via email. We look forward to the possibility of working together in the future when more opportunities arise.</p>
+        <a class="btn mt-8" href={`mailto:${EMAIL}?subject=Resume`}>Send your resume</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .portrait { position: relative; overflow: clip; aspect-ratio: 4 / 5; background: #b9cbc5; }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 700ms var(--ease-cut); }
+  .member:hover .portrait img { scale: 1.04; }
+  /* Neighbours are revealed one after the other */
+  @media (min-width: 64rem) {
+    .member:nth-child(3n + 2) .portrait { transition-delay: 110ms; }
+    .member:nth-child(3n) .portrait { transition-delay: 220ms; }
+  }
+</style>
+
+<script>
+  import "../scripts/ridge";
+</script>
