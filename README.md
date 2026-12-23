@@ -43,4 +43,5 @@ also published to GitHub Pages.
 To go back to the old HTML site, revert the merge "launch the Astro site", then set Settings > Pages > Source to
 "Deploy from a branch" with `website-redesign` and `/ (root)`. The old site has no build of its own.
 
-On a custom domain, also update `site` and remove `base` in `astro.config.mjs`.
+The domain is set in Settings > Pages and as `site` in `astro.config.mjs`. Its DNS records are at Cloudflare, set to
+"DNS only" so GitHub can renew the HTTPS certificate.
