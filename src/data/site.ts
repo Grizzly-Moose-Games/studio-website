@@ -149,7 +149,7 @@ export const team: {
     role: "CEO and Engineering Team Lead",
     photo: arya,
     focus: "82% 30%",
-    bio: "Meet Arya, a dynamic software engineer with an unwavering passion for both the world of software engineering and video games. From a young age, Arya has been immersed in the gaming realm, cultivating a profound appreciation for the artistry and intricacies that define extraordinary games. Arya strives not only to create outstanding software and games but also to contribute to a brighter, more interconnected world.",
+    bio: "Hi, I’m Arya! I’ve loved games for as long as I can remember, and now I get to make them for a living. I spent two years at Pragma, helping AA and AAA studios with the backends behind their large-scale multiplayer games. I’ve also worked professionally as a Unity developer, and I’m currently working on an Unreal MMO. Away from my desk, I love hiking, kayaking, fishing (the fish are pretty safe) and spending time with my family and friends.",
     links: [{ icon: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/aryavatanabadi/" }],
   },
   {
