@@ -1,5 +1,5 @@
 ---
-import { EMAIL, legal, socials } from "../data/site";
+import { EMAIL, legal, socials, url } from "../data/site";
 import MooseMark from "./MooseMark.astro";
 import Socials from "./Socials.astro";
 ---
@@ -16,9 +16,15 @@ import Socials from "./Socials.astro";
       </div>
       <div class="mt-9"><Socials links={socials} owner="Grizzly Moose Games" /></div>
     </div>
-    <div class="flex max-w-xl flex-wrap gap-x-7 gap-y-2 text-[0.95rem] font-medium">
-      <small class="text-[length:inherit]">© <span data-year>{new Date().getFullYear()}</span> Grizzly Moose Games</small>
-      {legal.map((l) => <a class="link" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+    <div class="max-w-xl font-medium">
+      <nav aria-label="Footer" class="mb-6 flex flex-wrap gap-x-7 gap-y-2 text-lg">
+        <a class="link" href={url("games.html")}>Our Games</a>
+        <a class="link" href={url("about.html")}>About</a>
+      </nav>
+      <div class="flex flex-wrap gap-x-7 gap-y-2 text-[0.95rem]">
+        <small class="text-[length:inherit]">© <span data-year>{new Date().getFullYear()}</span> Grizzly Moose Games</small>
+        {legal.map((l) => <a class="link" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+      </div>
     </div>
   </div>
 </footer>
