@@ -13,7 +13,11 @@
   --color-night: #0a1311;
 
   --ease-cut: cubic-bezier(0.7, 0, 0.15, 1);
+
+  /* The only two corner sizes. Anything that runs to the edge of the screen stays straight. */
   --radius-*: initial;
+  --radius-control: 0.875rem;
+  --radius-panel: clamp(1.25rem, 2.2vw, 2rem);
 }
 
 @theme inline {
@@ -90,6 +94,7 @@
     font-size: 1.0625rem;
     line-height: 1.1;
     text-align: center;
+    border-radius: var(--radius-control);
     color: var(--on-accent);
     background: linear-gradient(90deg, var(--ink) 50%, var(--accent) 50%) 100% 0 / 201% 100%;
     transition: background-position 380ms var(--ease-cut), color 200ms 60ms;
@@ -115,6 +120,7 @@
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
+    border-radius: var(--radius-control);
     color: var(--ink);
     box-shadow: inset 0 0 0 2px currentColor;
     background: linear-gradient(90deg, var(--ink) 50%, transparent 50%) 100% 0 / 201% 100%;
@@ -148,13 +154,13 @@
 
   /* ---------- Game slices ---------- */
   .slices { display: grid; gap: 1rem; }
-  .slice { background: var(--ground); color: var(--ink); overflow: clip; display: flex; flex-direction: column; }
+  .slice { background: var(--ground); color: var(--ink); border-radius: var(--radius-panel); isolation: isolate; overflow: clip; display: flex; flex-direction: column; }
   .slice-art { position: relative; overflow: clip; aspect-ratio: 16 / 9; }
   .slice-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
   .slice h3 { white-space: nowrap; }
   @media (min-width: 60rem) {
     /* --open is the width an open slice ends up at: 4.2 of 6.2 parts of the row */
-    .slices { --open: calc(100cqi * 4.2 / 6.2); display: flex; gap: 0; height: clamp(38rem, 47vw, 52rem); }
+    .slices { --gap: 0.75rem; --open: calc((100cqi - 2 * var(--gap)) * 4.2 / 6.2); display: flex; gap: var(--gap); height: clamp(38rem, 47vw, 52rem); }
     .slice { flex: 1 1 0; min-width: 0; transition: flex-grow 620ms var(--ease-cut); }
     .slice.is-open { flex-grow: 4.2; }
     .slice-art { flex: 1; aspect-ratio: auto; }
@@ -167,9 +173,8 @@
   }
 
   /* ---------- Toys ---------- */
-  .toy { position: relative; display: block; width: 100%; height: clamp(15rem, 27vw, 22rem); overflow: clip; touch-action: pan-y; cursor: pointer; }
+  .toy { position: relative; display: block; width: 100%; height: clamp(15rem, 27vw, 22rem); border-radius: var(--radius-panel); overflow: clip; touch-action: pan-y; cursor: pointer; }
   .toy canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .toy:focus-visible { outline-offset: -6px; outline-color: var(--color-snow); box-shadow: inset 0 0 0 9px var(--color-night); }
 }
 
 /* ---------- Motion ---------- */

@@ -11,8 +11,8 @@ import { games, url } from "../data/site";
         <div class="slice-art" style={`--focus: ${g.focus[0]}% ${g.focus[1]}%`}>
           <Image src={g.art} alt={g.alt} widths={[700, 1000, 1400, 2000]} sizes="(min-width: 60rem) 68vw, 100vw" quality={80} />
         </div>
-        <div class="px-6 pt-6 pb-7 lg:h-[17.5rem] lg:px-7">
-          <h3 class="text-[clamp(2.2rem,3.4vw,3.1rem)]">{g.title}</h3>
+        <div class="px-6 pt-6 pb-7 min-[60rem]:px-5 lg:h-[17.5rem] lg:px-7">
+          <h3 class="text-[clamp(2.2rem,3.4vw,3.1rem)] min-[60rem]:text-[clamp(2rem,3.4vw,3.1rem)]">{g.title}</h3>
           <div class="slice-more mt-4">
             <p class="max-w-[52ch] leading-normal">{g.short}</p>
             <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">

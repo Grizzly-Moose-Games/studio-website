@@ -65,7 +65,7 @@ import Base from "../layouts/Base.astro";
 </Base>
 
 <style>
-  .portrait { position: relative; overflow: clip; aspect-ratio: 4 / 5; background: #b9cbc5; }
+  .portrait { position: relative; isolation: isolate; border-radius: var(--radius-panel); overflow: clip; aspect-ratio: 4 / 5; background: #b9cbc5; }
   .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 700ms var(--ease-cut); }
   .member:hover .portrait img { scale: 1.04; }
   /* Neighbours are revealed one after the other */
