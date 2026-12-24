@@ -1,6 +1,6 @@
 name: Site
 
-# Every push is type-checked and built. Only website-redesign, the live branch, is published to GitHub Pages.
+# Every push is type-checked and built. Only main, the live branch, is published to GitHub Pages.
 on:
   push:
   workflow_dispatch:
@@ -25,7 +25,7 @@ jobs:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/website-redesign'
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

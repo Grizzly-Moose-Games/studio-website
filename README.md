@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-Then visit http://localhost:4321/studio-website/.
+Then visit http://localhost:4321/.
 
 `npm run build` type-checks the site and writes it to `dist/`. `npm run preview` serves that build.
 
@@ -37,11 +37,18 @@ Everything interactive falls back to still images when WebGL is missing or the v
 
 ## Publishing
 
-`.github/workflows/site.yml` type-checks and builds every push. Pushes to `website-redesign`, the live branch, are
-also published to GitHub Pages.
+`.github/workflows/site.yml` type-checks and builds every push. Pushes to `main`, the live branch, are also
+published to GitHub Pages.
 
-To go back to the old HTML site, revert the merge "launch the Astro site", then set Settings > Pages > Source to
-"Deploy from a branch" with `website-redesign` and `/ (root)`. The old site has no build of its own.
+The last version of the old HTML site is commit `eee1e5f`. To go back to it, run this on `main`, commit and push:
+
+```bash
+git rm -r .
+git checkout eee1e5f -- .
+```
+
+Then set Settings > Pages > Source to "Deploy from a branch" with `main` and `/ (root)`, because the old site has no
+build of its own, and check that the custom domain is still filled in there.
 
 The domain is set in Settings > Pages and as `site` in `astro.config.mjs`. Its DNS records are at Cloudflare, set to
 "DNS only" so GitHub can renew the HTTPS certificate.
